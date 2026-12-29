@@ -21,7 +21,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 
-const FORMSPREE_ENDPOINT ="https://formspree.io/f/xdezbjag";
+const FORMSPREE_ENDPOINT ="https://formspree.io/f/mnpvwyow";
 
 /* =========================================
    REUSABLE INPUT FIELD
