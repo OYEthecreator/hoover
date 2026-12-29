@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-hoover-red: #cc0025;
+  --color-hoover-red-dark: #a90020;
+  --color-hoover-black: #080808;
+  --color-hoover-grey: #f3f3f3;
+  --color-hoover-text-secondary: #555555;
+  --color-hoover-border: #eaeaea;
+  --color-hoover-ribbon: #242424;
+  --font-sans: var(--font-plus-jakarta), "Plus Jakarta Sans", Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    background-color: #ffffff;
+    color: #080808;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #ffffff;
+    color: #080808;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Hide scrollbars cleanly inside horizontal carousels while preserving scroll/swipe */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Smooth FAQ / Footer accordion animation using CSS Grid */
+.accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.accordion-content[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.accordion-inner {
+  overflow: hidden;
+}
+
+/* Subtle simulated progress bar for customer video cards when playing without mp4 source */
+@keyframes ugcProgress {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+.animate-ugc-progress {
+  animation: ugcProgress 8s linear infinite;
+}
+
+/* Gentle subtle reveal for below-the-fold sections */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.reveal-in {
+  animation: fadeSlideUp 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Focus ring styling */
+.focus-hoover:focus-visible {
+  outline: 2px solid #cc0025;
+  outline-offset: 2px;
+}
+
+/* Safety guard: prevent content from ever staying hidden if AOS fails to initialize or reduced motion is enabled */
+html:not(.aos-initialized) [data-aos],
+html[data-aos-reduced="true"] [data-aos] {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* SecureKYC dark cinematic ambient styling */
+.securekyc-bg {
+  background-color: #080609;
+  background-image:
+    radial-gradient(ellipse 60% 45% at 50% 0%, rgba(169, 0, 32, 0.34) 0%, rgba(74, 9, 24, 0.16) 45%, transparent 75%),
+    radial-gradient(ellipse 45% 40% at 12% 38%, rgba(128, 12, 34, 0.24) 0%, transparent 70%),
+    radial-gradient(ellipse 48% 45% at 88% 72%, rgba(148, 8, 36, 0.22) 0%, transparent 72%),
+    linear-gradient(180deg, #0b070c 0%, #070508 55%, #0c060a 100%);
+}
+
+.securekyc-card {
+  background: linear-gradient(180deg, rgba(24, 19, 25, 0.94) 0%, rgba(16, 13, 18, 0.96) 100%);
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
